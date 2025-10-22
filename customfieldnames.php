@@ -107,7 +107,7 @@ function customfieldnames_civicrm_validateForm($formName, &$fields, &$files, &$f
   // Form validation for Custom Data Set
   if ($formName == 'CRM_Custom_Form_Group' && $form->getAction() == CRM_Core_Action::ADD) {
     //validation for Group table name
-    $table_name = CRM_Utils_Array::value('table_name', $fields);
+    $table_name = $fields['table_name'] ?? NULL;
     if (CRM_Core_DAO::checkTableExists($table_name)) {
       $error_message= ts("Cannot create custom table because %1 already exists.", array('1' => $table_name));
       $form->setElementError('table_name', $error_message);
@@ -117,7 +117,7 @@ function customfieldnames_civicrm_validateForm($formName, &$fields, &$files, &$f
       $form->setElementError('table_name', $error_message);
     }
     //validation for Group name
-    $group_name = CRM_Utils_Array::value('name', $fields);
+    $group_name = $fields['name'] ?? NULL;
     $group_params['name'] = $group_name;
     $custom_group = civicrm_api3('CustomGroup', 'get', $group_params);
     if (isset($custom_group['id'])) {
@@ -130,7 +130,7 @@ function customfieldnames_civicrm_validateForm($formName, &$fields, &$files, &$f
   if($formName == 'CRM_Custom_Form_Field' && $form->getAction() == CRM_Core_Action::ADD) {
     $gid = $form->getVar('_gid');
     //validation for Field Column name
-    $column_name = CRM_Utils_Array::value('column_name', $fields);
+    $column_name = $fields['column_name'] ?? NULL;
     $field_params = array(
       'custom_group_id' => $gid,
       'column_name' => $column_name,
@@ -145,7 +145,7 @@ function customfieldnames_civicrm_validateForm($formName, &$fields, &$files, &$f
       $form->setElementError('column_name', $error_message);
     }
     //validation for Field name
-    $field_name = CRM_Utils_Array::value('name', $fields);
+    $field_name = $fields['name'] ?? NULL;
     $field_name_params = array(
       'custom_group_id' => $gid,
       'name' => $field_name,
